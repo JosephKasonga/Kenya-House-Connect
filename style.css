@@ -1,0 +1,618 @@
+/* ===========================
+   COLOR THEME
+=========================== */
+
+:root {
+
+    --primary: #0b2d5c;
+    --primary-dark: #081f40;
+    --secondary: #385170;
+    --accent: #f5b041;
+
+    --white: #ffffff;
+    --light: #f4f6f9;
+    --lighter: #fafbfc;
+    --gray: #d9dde4;
+    --dark: #222;
+    --shadow: 0 8px 20px rgba(0, 0, 0, .12);
+
+}
+
+
+/* ===========================
+   GLOBAL
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    font-family: Segoe UI, Arial, sans-serif;
+
+    background: var(--light);
+
+    color: var(--dark);
+
+}
+
+img {
+
+    max-width: 100%;
+
+    display: block;
+
+}
+
+a {
+
+    text-decoration: none;
+
+}
+
+
+/* ===========================
+   HEADER
+=========================== */
+
+header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 999;
+
+    background: var(--primary);
+
+    box-shadow: var(--shadow);
+
+}
+
+nav {
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+
+}
+
+nav li{
+    color: white;
+    font-weight: 600;
+    margin-right: 100px;
+}
+
+nav a {
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.menu-toggle {
+
+    color: white;
+
+}
+
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero {
+
+    background: linear-gradient(rgba(11, 45, 92, .88), rgba(11, 45, 92, .88)),
+        url(images/banner.jpg);
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: white;
+
+    text-align: center;
+
+}
+
+.hero h1 {
+
+    font-size: 3rem;
+
+    margin-bottom: 15px;
+
+}
+
+.hero p {
+
+    color: #e8e8e8;
+
+}
+
+
+/* ===========================
+   SEARCH FORM
+=========================== */
+
+form {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    margin: 40px auto;
+
+}
+
+.search-grid select,
+.search-grid input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid var(--gray);
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+}
+
+.search-grid label {
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+}
+
+.search-buttons {
+
+    margin-top: 25px;
+
+    display: flex;
+
+    gap: 15px;
+
+    justify-content: center;
+
+}
+
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+button {
+
+    cursor: pointer;
+
+    transition: .3s;
+
+    font-size: 15px;
+
+}
+
+button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.card-button,
+.hero-card-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+
+}
+
+.card-button:hover,
+.hero-card-button:hover {
+
+    background: var(--primary-dark);
+
+}
+
+button[type=submit] {
+
+    background: var(--accent);
+
+    color: #222;
+
+    border: none;
+
+    padding: 12px 24px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+}
+
+button[type=submit]:hover {
+
+    background: #d89b2b;
+
+}
+
+button[type=reset] {
+
+    background: #777;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 24px;
+
+    border-radius: 8px;
+
+}
+
+button[type=reset]:hover {
+
+    background: #555;
+
+}
+
+/* ===========================
+   CARD CONTAINERS
+=========================== */
+
+.card-container,
+.location-card-container,
+.type-card-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4, minmax(240px,1fr));
+
+    gap:20px;
+
+    justify-items:center;
+
+    align-items:start;
+
+    margin-top:30px;
+
+}
+
+/* ===========================
+   PROPERTY CARDS
+=========================== */
+
+.property-card {
+    background: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: .3s;
+    width:100%;
+    max-width:260px;
+    margin: auto;
+    color: black;
+}
+
+.property-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.property-info {
+    color: black;
+    padding: 15px;
+}
+
+.property-info h3 {
+    color: black;
+    font-size: 18px;
+}
+
+.property-info p {
+    color: black;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+
+
+/* ===========================
+   LOCATION CARDS
+=========================== */
+
+.hero-card {
+    background:var(--white);
+    border:1px solid var(--gray);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    width:100%;
+    max-width:260px;
+    transition:.3s;
+    color: black;
+}
+
+.hero-card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.hero-card-content{
+    padding:15px;
+    text-align:center;
+    color: black;
+}
+
+.hero-card-title {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+
+/* ===========================
+   MODAL
+=========================== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    background: rgba(0, 0, 0, .75);
+    z-index: 9999;
+}
+
+.modal-content {
+    width: min(90%, 850px);
+    color: black;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    animation: fadeIn .3s;
+}
+
+.modal-content h2 {
+    color: var(--primary);
+}
+
+.modal-content h3 {
+    color: var(--secondary);
+    margin-top: 20px;
+}
+/* ===========================
+   MODAL IMAGE GALLERY
+=========================== */
+
+.modal-images{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+    margin:20px 0;
+
+}
+
+.modal-images img{
+
+    width:220px;
+
+    height:160px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    border:1px solid var(--gray);
+
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+}
+
+.modal-images img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.features li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.features li:last-child {
+    border-bottom: none;
+}
+
+
+/* ===========================
+   FORMS
+=========================== */
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 15px;
+    border: 1px solid var(--gray);
+    border-radius: 8px;
+    resize: vertical;
+}
+
+input[type=file] {
+    padding: 12px;
+    background: white;
+    border: 1px dashed var(--secondary);
+    border-radius: 8px;
+}
+
+
+/* ===========================
+   CHECKBOXES
+=========================== */
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input[type=checkbox],
+input[type=radio] {
+
+    margin-right: 8px;
+
+}
+
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    background: var(--primary);
+
+}
+
+.footer-grid h3 {
+
+    color: var(--accent);
+
+    margin-bottom: 15px;
+
+}
+
+.footer-grid p,
+.footer-grid li {
+
+    color: #d9dde4;
+
+}
+
+.footer-grid ul {
+
+    list-style: none;
+
+}
+
+.footer-grid li {
+
+    margin-bottom: 10px;
+
+}
+
+.footer-grid a {
+
+    color: white;
+
+}
+
+.footer-grid a:hover {
+
+    color: var(--accent);
+
+}
+
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+.property-card,
+.hero-card {
+
+    transition: .35s;
+
+}
+
+.property-card:hover,
+.hero-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .2);
+
+}
+
+
+/* Large tablets */
+@media (max-width:1200px){
+
+    .card-container,
+    .location-card-container,
+    .type-card-container{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+/* Tablets */
+@media (max-width:900px){
+
+    .card-container,
+    .location-card-container,
+    .type-card-container{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+/* Phones */
+@media (max-width:600px){
+
+    .card-container,
+    .location-card-container,
+    .type-card-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

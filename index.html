@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenya House Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="main" id="mainSection">
+        <!--header section-->
+        <header>
+
+            <button class="menu-toggle" id="menuToggle">
+
+                ☰
+
+            </button>
+
+            <nav id="navMenu">
+
+                <ul>
+                    <li>Kenya House Connect</li>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#listings">Listings</a></li>
+                    <li><a href="#sellers">List Property</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+            </nav>
+
+        </header>
+
+        <form>
+            <input type="text" class="search-bar" placeholder="Search">
+            <button type="submit">Search Listings</button>
+
+            <h3>Search Properties</h3>
+            <div>
+                <label for="city">City:</label>
+                <select id="searchCity" onchange="updateEstates()">
+                    <option value="">All Locations</option>
+                    <option value="nairobi">Nairobi</option>
+                    <option value="mombasa">Mombasa</option>
+                    <option value="kisumu">Kisumu</option>
+                    <option value="nakuru">Nakuru</option>
+                    <option value="thika">Thika</option>
+                    <option value="eldoret">Eldoret</option>
+                    <option value="voi">Voi</option>
+                    <option value="malindi">Malindi</option>
+                    <option value="kilifi">Kilifi</option>
+                    <option value="nanyuki">Nanyuki</option>
+                    <option value="isiolo">Isiolo</option>
+                    <option value="garissa">Garissa</option>
+                    <option value="embu">Embu</option>
+                    <option value="nyeri">Nyeri</option>
+                    <option value="Kwale">Kwale</option>
+                    <option value="diani">Diani</option>
+                    <option value="kajiado">Kajiado</option>
+                </select>
+
+                <label for="estate">Estates:</label>
+                <select id="searchEstate">
+                    <option value="">All Estates</option>
+                </select>
+
+                <select id="searchType">
+                    <option value="">Type</option>
+                    <option>AirBnB</option>
+                    <option>Rentals</option>
+                    <option>Hotel</option>
+                    <option>Office space</option>
+                    <option>Business stall</option>
+                </select>
+
+                <select id="searchCondition">
+                    <option value="">Condition</option>
+                    <option>Newly Built</option>
+                    <option>Under Construction (Book space)</option>
+                    <option>Renovated</option>
+                    <option>Fairly Used</option>
+                </select>
+
+                <select id="searchSize">
+                    <option value="">Size</option>
+                    <option>1 bedroom</option>
+                    <option>2 bedroom</option>
+                    <option>3 bedroom</option>
+                    <option>4 bedroom</option>
+                    <option>5 bedroom</option>
+                    <option>Bed sitter</option>
+                    <option>Single room</option>
+                </select>
+
+                <select id="searchFurnishing">
+                    <option value="">Furnishing</option>
+                    <option>Fully furnished</option>
+                    <option>Semi-furnished</option>
+                    <option>unfurnished</option>
+                </select>
+
+                <select id="searchListing">
+                    <option value="">Listing Option</option>
+                    <option>For Rent</option>
+                    <option>For Lease</option>
+                    <option>For Sale</option>
+                </select>
+
+                <select id="searchBudget">
+                    <option value="">Budget Range</option>
+                    <option>0 - 5,000</option>
+                    <option>5,000 - 10,000</option>
+                    <option>10,000 - 20,000</option>
+                    <option>20,000 - 30,000</option>
+                    <option>30,000 - 50,000</option>
+                    <option>50,000 - 70,000</option>
+                    <option>70,000 - 100,000</option>
+                    <option>10,0000 - 150,000</option>
+                    <option>150,000 - 200,000</option>
+                    <option>250,000 - 300,000</option>
+                    <option>Over 300,000</option>
+                </select>
+
+                <select id="searchFrequency">
+                    <option value="">Budget Frequency</option>
+                    <option>Daily</option>
+                    <option>weekly</option>
+                    <option>Monthyly</option>
+                    <option>Quartely</option>
+                    <option>Semi-annually</option>
+                    <option>Annually</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" id="parking">
+                    Car Parking
+                </label>
+
+                <label>
+                    <input type="checkbox" id="wifi">
+                    WiFi
+                </label>
+
+                <label>
+                    <input type="checkbox" id="pool">
+                    Swimming Pool
+                </label>
+
+                <label>
+                    <input type="checkbox" id="gym">
+                    Gym
+                </label>
+
+                <label>
+                    <input type="checkbox" id="playground">
+                    Playground
+                </label>
+            </div>
+            <button type="button">Search</button>
+            <button type="button">Reset</button>
+        </form>
+
+
+        <!--HOME SECTION-->
+        <section id="home" class="hero">
+            <h1>Trending</h1>
+            <div class="card-container">
+                <div class="property-card">
+
+                    <img src="images/apart west1.jpg" style="height: 300px;" loading="lazy" alt="Luxury Apartment">
+
+                    <div class="property-info">
+
+                        <h3>Luxury Apartment</h3>
+
+                        <p>Westlands, Nairobi</p>
+
+                        <p>KES 80,000/month</p>
+
+                        <button type="button" class="card-button" onclick="toggleModal(1,this)">
+
+                            More Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="property-card">
+
+                    <img src="images/apart naks1.jpg" style="height: 300px; width: auto;" loading="lazy"
+                        alt="Apartment">
+
+                    <div class="property-info">
+
+                        <h3>Apartment</h3>
+
+                        <p>Nakuru</p>
+
+                        <p>KES 30,000/month</p>
+
+                        <button class="card-button" onclick="toggleModal(2,this)">
+
+                            More Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="property-card">
+
+                    <img src="images/pinebreeze.jpg" style="height: 300px;" loading="lazy" alt="Resort">
+
+                    <div class="property-info">
+
+                        <h3>Resort</h3>
+
+                        <p>Nyali, Mombasa</p>
+
+                        <p>KES 8,000/night </p>
+
+                        <button class="card-button" onclick="toggleModal(3,this)">
+
+                            More Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="property-card">
+
+                    <img src="images/jf court bs1.jpg" style="height: 300px;" loading="lazy" alt="Bedsitters">
+
+                    <div class="property-info">
+
+                        <h3>Bedsitter</h3>
+
+                        <p>Nairobi</p>
+
+                        <p>KES 10,000/month</p>
+
+                        <button class="card-button" onclick="toggleModal(4,this)">
+
+                            More Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!--MODALS-->
+            <div id="modal-1" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal(1)">
+                        &times;
+                    </span>
+                    <h2 class="extra-heading">
+                        Pictures
+                    </h2>
+                    <div>
+                        <img src="images/apart west2.jpg" loading="lazy" alt="Luxury Apartment">
+                        <img src="images/apart west3.jpg" loading="lazy" alt="Luxury Apartment">
+                        <img src="images/apart west4.jpg" loading="lazy" alt="Luxury Apartment">
+                    </div>
+                    <p>Location: Brookside Drive, Westlands</p>
+                    <h3>Features</h3>
+                    <ul class="features">
+                        <li>Kes 80,000/- per month</li>
+                        <li>Modern finishes</li>
+                        <li>120 sqm</li>
+                        <li>Private balcony</li>
+                        <li>WiFi</li>
+                        <li>Parking</li>
+                        <li>24-hour security</li>
+                        <li>Backup generator</li>
+                    </ul>
+                    <button>Add to Favorites</button>|Share | Report
+
+                </div>
+            </div>
+            <div id="modal-2" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal(2)">
+                        &times;
+                    </span>
+                    <h2 class="extra-heading">
+                        Pictures
+                    </h2>
+                    <div>
+                        <img src="images/apart naks2.jpg" loading="lazy" alt="Apartment">
+                        <img src="images/apart naks3.jpg" loading="lazy" alt="Apartment">
+                        <img src="images/apart naks4.jpg" loading="lazy" alt="Apartment">
+                    </div>
+                    <p>Location: Bahati, Nakuru</p>
+                    <h3>Features</h3>
+                    <ul class="features">
+                        <li>Kes 30,000/- per month</li>
+                        <li>Modern finishes</li>
+                        <li>Private balcony</li>
+                        <li>Parking</li>
+                        <li>24-hour security</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="modal-3" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal(3)">
+                        &times;
+                    </span>
+                    <h2 class="extra-heading">
+                        Pictures
+                    </h2>
+                    <div>
+                        <img src="images/pinebreeze 1.jpg" loading="lazy" alt="Resort">
+                        <img src="images/p breeze 2.jpg" loading="lazy" alt="Resort">
+                        <img src="images/p breeze 3.jpg" loading="lazy" alt="Resort">
+                        <img src="images/p breeze 4.jpg" loading="lazy" alt="Resort">
+                        <img src="images/p breeze 5.jpg" loading="lazy" alt="Resort">
+                    </div>
+                    <p>Location: 1st Nyali Avenue, Mombasa</p>
+                    <h3>Features</h3>
+                    <ul class="features">
+                        <li>Kes 8,000/- per night</li>
+                        <li>Private balcony</li>
+                        <li>WiFi</li>
+                        <li>Parking</li>
+                        <li>Air conditioning</li>
+                        <li>24-hour security</li>
+                        <li>Backup generator</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="modal-4" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal(4)">
+                        &times;
+                    </span>
+                    <h2 class="extra-heading">
+                        Pictures
+                    </h2>
+                    <div>
+                        <img src="images/jf court bs1.jpg" loading="lazy" alt="Bedsitter">
+                        <img src="images/jf court bs 2.jpg" loading="lazy" alt="Bedsitter">
+                        <img src="images/jf court bs 3.jpg" loading="lazy" alt="Bedsitter">
+                        <img src="images/jf court bs 4.jpg" loading="lazy" alt="Bedsitter">
+                    </div>
+                    <p>Location: Dagoretti Corner, Nairobi</p>
+                    <h3>Features</h3>
+                    <ul class="features">
+                        <li>Kes 10,000/- per month</li>
+                        <li>Modern finishes</li>
+                        <li>Parking</li>
+                        <li>24-hour security</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="listings">
+            <h2>Browse by Location</h2>
+            <div class="location-card-container">
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Nairobi</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/nairobi.jpeg" loading="lazy" alt="Nairobi">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Nakuru</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/nakuru.jpeg" loading="lazy" alt="Nakuru">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Mombasa</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/mombasa.jpg" loading="lazy" alt="Mombasa">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Kisumu</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/kisumu.jpg" loading="lazy" alt="Kisumu">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <h2>Browse by Type</h2>
+            <div class="type-card-container">
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Rentals</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/rentals.jpeg" loading="lazy" alt="rentals">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">AirBnB</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/airbnb.jpeg" loading="lazy" alt="airbnb">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Hotels</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/hotel.jpg" loading="lazy" alt="hotel"> >
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Office Spaces</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/office.jpg" loading="lazy" alt="office">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h4 class="hero-card-title">Business Stalls</h4>
+
+                        <p class="hero-card-description">
+                            <img src="images/stalls.jpg" loading="lazy" alt="stalls">
+                        </p>
+
+                        <button type="button" class="hero-card-button">
+                            More Details...
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content">
+            <div id="one">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="two">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="three">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="four">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="five">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="six">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="seven">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="eight">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="nine">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div id="ten">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+                <img src="">
+            </div>
+            <div class="seo">
+                <article></article>
+                <article></article>
+                <article></article>
+                <article></article>
+            </div>
+        </section>
+
+        <!--SELLER SECTION-->
+        <section id="sellers">
+            <h2>List Property</h2>
+            <!--FORM-->
+            <div class="seller-form-grid">
+                <label for="city">City:</label>
+                <select id="sellerCity" onchange="updateEstates()">
+                    <option value="">All Locations</option>
+                    <option value="nairobi">Nairobi</option>
+                    <option value="mombasa">Mombasa</option>
+                    <option value="kisumu">Kisumu</option>
+                    <option value="nakuru">Nakuru</option>
+                    <option value="thika">Thika</option>
+                    <option value="eldoret">Eldoret</option>
+                    <option value="voi">Voi</option>
+                    <option value="malindi">Malindi</option>
+                    <option value="kilifi">Kilifi</option>
+                    <option value="nanyuki">Nanyuki</option>
+                    <option value="isiolo">Isiolo</option>
+                    <option value="garissa">Garissa</option>
+                    <option value="embu">Embu</option>
+                    <option value="nyeri">Nyeri</option>
+                    <option value="Kwale">Kwale</option>
+                    <option value="diani">Diani</option>
+                    <option value="kajiado">Kajiado</option>
+                </select>
+
+                <label for="estate">Estates:</label>
+                <select id="sellerEstate">
+                    <option value="">All Estates</option>
+                </select>
+
+                <select id="sellerType">
+                    <option value="">Type</option>
+                    <option>AirBnB</option>
+                    <option>Rentals</option>
+                    <option>Hotel</option>
+                    <option>Office space</option>
+                    <option>Business stall</option>
+                </select>
+
+                <select id="sellerCondition">
+                    <option value="">Condition</option>
+                    <option>Newly Built</option>
+                    <option>Under Construction (Book space)</option>
+                    <option>Renovated</option>
+                    <option>Fairly Used</option>
+                </select>
+
+                <select id="sellerSize">
+                    <option value="">Size</option>
+                    <option>1 bedroom</option>
+                    <option>2 bedroom</option>
+                    <option>3 bedroom</option>
+                    <option>4 bedroom</option>
+                    <option>5 bedroom</option>
+                    <option>Bed sitter</option>
+                    <option>Single room</option>
+                </select>
+
+                <select id="sellerFurnishing">
+                    <option value="">Furnishing</option>
+                    <option>Fully furnished</option>
+                    <option>Semi-furnished</option>
+                    <option>unfurnished</option>
+                </select>
+
+                <select id="sellerListing">
+                    <option value="">Listing Option</option>
+                    <option>For Rent</option>
+                    <option>For Lease</option>
+                    <option>For Sale</option>
+                </select>
+
+                <select id="sellerBudget">
+                    <option value="">Budget Range</option>
+                    <option>0 - 5,000</option>
+                    <option>5,000 - 10,000</option>
+                    <option>10,000 - 20,000</option>
+                    <option>20,000 - 30,000</option>
+                    <option>30,000 - 50,000</option>
+                    <option>50,000 - 70,000</option>
+                    <option>70,000 - 100,000</option>
+                    <option>10,0000 - 150,000</option>
+                    <option>150,000 - 200,000</option>
+                    <option>250,000 - 300,000</option>
+                    <option>Over 300,000</option>
+                </select>
+
+                <select id="sellerFrequency">
+                    <option value="">Budget Frequency</option>
+                    <option>Daily</option>
+                    <option>weekly</option>
+                    <option>Monthyly</option>
+                    <option>Quartely</option>
+                    <option>Semi-annually</option>
+                    <option>Annually</option>
+                </select>
+
+                <input type="checkbox" value="parking">Car Parking</input>
+                <input type="checkbox" value="wifi">WiFi</input>
+                <input type="checkbox" value="pool">Swimming Pool</input>
+                <input type="checkbox" value="gym">Gym</input>
+                <input type="checkbox" value="playground">Playground</input>
+
+                <label for="description">Description:</label>
+                <div>
+                    <textarea id="description" spellcheck="on" placeholder="Property description"></textarea>
+                </div>
+
+                <label for="photo">Photo Upload:</label>
+                <label>
+                    <input type="radio" name="uploadMode" value="multiple" checked>
+                    Select Multiple
+                </label>
+                <label>
+                    <input type="radio" name="uploadMode" value="single">
+                    Add One by One
+                </label>
+                <label for="file">Upload Images (max 5):</label>
+                <input type="file" id="propertyImages" accept="image/*" multiple>
+                <button type="submit" value="submit">SUBMIT</button>
+
+            </div>
+        </section>
+
+        <section id="users">
+
+        </section>
+
+        <section id="about" class="about">
+
+        </section>
+
+        <section id="contact" class="contact">
+
+        </section>
+
+
+        <footer>
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <h3>Kenya House Connect</h3>
+
+                    <p>Helping people find homes across Kenya.</p>
+
+                </div>
+
+                <div>
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li><a href="#home">Home</a></li>
+
+                        <li><a href="#listings">Listings</a></li>
+
+                        <li><a href="#contact">Contact</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div>
+
+                    <h3>Contact</h3>
+
+                    <p>Email: info@kenyahouseconnect.com</p>
+
+                    <p>Phone: +254 700 000000</p>
+
+                </div>
+
+            </div>
+
+            <p class="copyright">
+
+                © 2026 Kenya House Connect. All Rights Reserved.
+
+            </p>
+
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+
+</html>
